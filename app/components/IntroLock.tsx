@@ -110,69 +110,84 @@ export function IntroLock() {
       >
         <LogoMark className="h-8 w-8" color="var(--cream)" />
 
-        <div className="w-[148px] rounded-xl border border-cream/15 bg-black/30 px-4 pt-5 pb-5 shadow-2xl backdrop-blur-sm">
-          <div className="mx-auto mb-4 h-1.5 w-1.5 rounded-full bg-cream/25" />
+        <div className="relative w-[156px] rounded-2xl p-[1.5px] bg-gradient-to-b from-brass-soft via-brass to-brass-soft/60 shadow-[0_14px_36px_rgba(0,0,0,0.55)]">
+          <div className="relative overflow-hidden rounded-[13px] bg-gradient-to-br from-[#1c1613] to-[#0a0806] px-4 pt-4 pb-5">
+            <div className="pointer-events-none absolute -inset-y-10 -left-16 w-20 rotate-12 bg-gradient-to-r from-transparent via-cream/[0.06] to-transparent" />
 
-          <div className="relative h-[164px]">
-            <AnimatePresence mode="wait">
-              {!accepted ? (
-                <motion.div
-                  key="keypad"
-                  className="grid grid-cols-3 gap-2"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  {KEYS.flat().map((k) => {
-                    const isActive = activeKey === k;
-                    return (
-                      <div
-                        key={k}
-                        className={`flex h-9 w-9 items-center justify-center rounded-md font-serif text-sm transition-all duration-150 ${
-                          isActive
-                            ? "scale-110 bg-cream/25 text-cream shadow-[0_0_10px_rgba(243,233,218,0.55)]"
-                            : "scale-100 bg-cream/5 text-cream/45"
-                        }`}
-                      >
-                        {k}
-                      </div>
-                    );
-                  })}
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="check"
-                  className="flex h-full items-center justify-center"
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ type: "spring", stiffness: 340, damping: 16 }}
-                >
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-cream/15">
-                    <Check size={26} className="text-cream" strokeWidth={2} />
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <div className="mt-4 flex items-center justify-center gap-2">
-            {CODE.map((_, i) => (
+            <div className="relative mb-4 flex items-center justify-center gap-1.5">
               <span
-                key={i}
-                className={`h-1.5 w-1.5 rounded-full border border-cream/35 transition-colors duration-150 ${
-                  i < tapCount || accepted ? "bg-cream" : "bg-transparent"
+                className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
+                  accepted ? "bg-brass-soft" : "bg-cream/30"
                 }`}
               />
-            ))}
-          </div>
+              <span className="text-[0.55rem] tracking-[0.2em] uppercase text-cream/50">
+                {accepted ? "Desbloqueada" : "Bloqueada"}
+              </span>
+            </div>
 
-          <div className="mt-4 flex justify-center border-t border-cream/10 pt-4">
-            <Fingerprint
-              size={18}
-              className={accepted ? "text-cream" : "text-cream/30"}
-              strokeWidth={1.5}
-            />
+            <div className="relative h-[164px]">
+              <AnimatePresence mode="wait">
+                {!accepted ? (
+                  <motion.div
+                    key="keypad"
+                    className="grid grid-cols-3 gap-2"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {KEYS.flat().map((k) => {
+                      const isActive = activeKey === k;
+                      return (
+                        <div
+                          key={k}
+                          className={`flex h-8 w-8 items-center justify-center rounded-full border text-[0.8rem] transition-all duration-150 ${
+                            isActive
+                              ? "scale-110 border-brass-soft text-cream shadow-[0_0_12px_rgba(201,168,118,0.65)]"
+                              : "scale-100 border-cream/20 text-cream/45"
+                          }`}
+                        >
+                          {k}
+                        </div>
+                      );
+                    })}
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="check"
+                    className="flex h-full items-center justify-center"
+                    initial={{ opacity: 0, scale: 0.5 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ type: "spring", stiffness: 340, damping: 16 }}
+                  >
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full border border-brass-soft/60 bg-brass-soft/10">
+                      <Check size={24} className="text-brass-soft" strokeWidth={2} />
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <div className="mt-4 flex items-center justify-center gap-2">
+              {CODE.map((_, i) => (
+                <span
+                  key={i}
+                  className={`h-1.5 w-1.5 rounded-full border transition-colors duration-150 ${
+                    i < tapCount || accepted
+                      ? "border-brass-soft bg-brass-soft"
+                      : "border-cream/30 bg-transparent"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <div className="mt-4 flex justify-center border-t border-cream/10 pt-4">
+              <Fingerprint
+                size={17}
+                className={accepted ? "text-brass-soft" : "text-cream/25"}
+                strokeWidth={1.5}
+              />
+            </div>
           </div>
         </div>
 
