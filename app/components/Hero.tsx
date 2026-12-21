@@ -40,6 +40,40 @@ export function Hero() {
       {/* fade the bottom edge into the continuous cream page below */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-cream-soft to-transparent" />
 
+      {/* Floating live-status card — a glass panel over the photo, as if the
+          house's own scene controller were visible on screen. */}
+      <motion.div
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.9 }}
+        className="hidden sm:flex absolute top-24 right-6 lg:right-10 flex-col gap-2.5 bg-cream/10 backdrop-blur-md border border-cream/20 px-5 py-4 w-[220px]"
+      >
+        <div className="flex items-center gap-2">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brass-soft opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-brass-soft" />
+          </span>
+          <span className="text-[0.7rem] tracking-[0.14em] uppercase text-cream/70 font-semibold">
+            Escena activa
+          </span>
+        </div>
+        <p className="font-serif italic text-xl text-cream">Llegada</p>
+        <div className="flex flex-col gap-1 text-[0.8rem] text-cream/65">
+          <div className="flex justify-between">
+            <span>Luces</span>
+            <span className="text-cream/90">80%</span>
+          </div>
+          <div className="flex justify-between">
+            <span>Puerta</span>
+            <span className="text-cream/90">Cerrada</span>
+          </div>
+          <div className="flex justify-between">
+            <span>Clima</span>
+            <span className="text-cream/90">22°</span>
+          </div>
+        </div>
+      </motion.div>
+
       <div className="relative w-full mx-auto max-w-[1400px] px-5 sm:px-10 pb-16 sm:pb-24">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -53,16 +87,34 @@ export function Hero() {
           </span>
         </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="font-serif font-normal italic text-[3.1rem] sm:text-8xl lg:text-[7.5rem] leading-[0.92] tracking-[-0.02em] text-cream max-w-[1180px] text-balance"
-        >
-          Tu casa, controlada
-          <br />
-          desde un botón
-        </motion.h1>
+        <h1 className="font-serif font-normal italic text-[3.1rem] sm:text-8xl lg:text-[7.5rem] leading-[0.92] tracking-[-0.02em] text-cream max-w-[1180px] text-balance">
+          <span className="block overflow-hidden">
+            {"Tu casa, controlada".split(" ").map((word, i) => (
+              <motion.span
+                key={word}
+                initial={reduceMotion ? false : { y: "100%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.7, delay: 0.1 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block mr-[0.28em]"
+              >
+                {word}
+              </motion.span>
+            ))}
+          </span>
+          <span className="block overflow-hidden">
+            {"desde un botón".split(" ").map((word, i) => (
+              <motion.span
+                key={word}
+                initial={reduceMotion ? false : { y: "100%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.7, delay: 0.38 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block mr-[0.28em]"
+              >
+                {word}
+              </motion.span>
+            ))}
+          </span>
+        </h1>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

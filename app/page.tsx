@@ -2,6 +2,7 @@ import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Trust } from "./components/Trust";
 import { DomoticaPossibilities } from "./components/DomoticaPossibilities";
+import { QuickEstimator } from "./components/QuickEstimator";
 import { BeforeAfterSection } from "./components/BeforeAfterSection";
 import { ServicesSection } from "./components/ServicesSection";
 import { ProcessSection } from "./components/ProcessSection";
@@ -19,6 +20,7 @@ export default function Home() {
         <Hero />
         <Trust />
         <DomoticaPossibilities />
+        <QuickEstimator />
         <BeforeAfterSection />
         <ServicesSection />
         <ProcessSection />
