@@ -1,11 +1,20 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { BeforeAfterSlider } from "./BeforeAfterSlider";
 
 export function BeforeAfterSection() {
+  const reduceMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [reduceMotion ? 0 : 40, reduceMotion ? 0 : -40]);
+
   return (
-    <section id="proyectos" className="py-20 sm:py-32 scroll-mt-16 bg-cream-soft">
+    <section id="proyectos" className="py-20 sm:py-32 scroll-mt-16">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10 flex flex-col gap-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -22,8 +31,10 @@ export function BeforeAfterSection() {
 
         <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-16 items-center">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            ref={ref}
+            style={{ y }}
+            initial={{ opacity: 0, x: -32 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7 }}
           >
@@ -36,8 +47,8 @@ export function BeforeAfterSection() {
             />
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 32 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7, delay: 0.1 }}
             className="flex flex-col gap-5"

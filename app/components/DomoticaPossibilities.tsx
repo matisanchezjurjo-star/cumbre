@@ -1,8 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+  useScroll,
+  useMotionValueEvent,
+} from "framer-motion";
 
 const ITEMS = [
   {
@@ -42,97 +48,137 @@ const ITEMS = [
   },
 ];
 
+// Desktop: a pinned, scroll-driven sequence — the image and copy advance as
+// you scroll through a tall section, instead of a static grid of cards.
+// Mobile: a simpler stacked flow with scroll-reveal motion (no pin, to keep
+// scroll length reasonable on small screens).
 export function DomoticaPossibilities() {
-  const trackRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
 
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const cards = Array.from(track.children) as HTMLElement[];
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const idx = cards.indexOf(entry.target as HTMLElement);
-            if (idx !== -1) setActive(idx);
-            break;
-          }
-        }
-      },
-      { root: track, threshold: 0.6 }
-    );
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    const idx = Math.min(ITEMS.length - 1, Math.max(0, Math.floor(p * ITEMS.length)));
+    setActive(idx);
+  });
 
-    cards.forEach((c) => observer.observe(c));
-    return () => observer.disconnect();
-  }, []);
+  const item = ITEMS[active];
 
   return (
-    <section className="py-20 sm:py-32 bg-wine-dark text-cream">
-      <div className="mx-auto max-w-[1400px] flex flex-col gap-12">
-        <div className="px-5 sm:px-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6 }}
-            className="font-serif italic text-[2.5rem] sm:text-6xl lg:text-7xl leading-[0.98] text-cream max-w-xl text-balance"
-          >
-            Lo que tu casa puede hacer por vos
-          </motion.h2>
-          <p className="text-base sm:text-[1.0625rem] leading-relaxed text-border max-w-xs">
-            Un solo sistema, cinco formas de vivirlo distinto.
-          </p>
-        </div>
+    <section
+      ref={sectionRef}
+      className="relative bg-wine-dark text-cream lg:h-[500vh]"
+    >
+      {/* fade in from the section above */}
+      <div className="pointer-events-none absolute z-10 inset-x-0 top-0 h-24 bg-gradient-to-b from-cream-soft to-transparent" />
 
-        <div
-          ref={trackRef}
-          className="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory px-5 sm:px-10 sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:overflow-visible"
-        >
-          {ITEMS.map((item, i) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, delay: i * 0.08 }}
-              className="shrink-0 w-[72%] sm:w-auto snap-start flex flex-col gap-4"
-            >
-              <div className="relative aspect-[3/4] overflow-hidden">
+      <div className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center overflow-hidden py-20 sm:py-28 lg:py-0">
+        <div className="mx-auto max-w-[1400px] w-full px-5 sm:px-10 grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+          <div className="flex flex-col gap-6">
+            <div className="flex items-center gap-4">
+              <span className="h-px w-10 bg-brass-soft" />
+              <span className="text-[0.8125rem] tracking-[0.3em] uppercase text-brass-soft font-semibold">
+                Domótica para tu hogar
+              </span>
+            </div>
+            <h2 className="font-serif italic text-[2.5rem] sm:text-6xl leading-[0.98] text-cream text-balance">
+              Lo que tu casa puede hacer por vos
+            </h2>
+
+            {/* Mobile/tablet: full stacked list, each with its own reveal */}
+            <div className="flex flex-col gap-10 mt-4 lg:hidden">
+              {ITEMS.map((it, i) => (
+                <motion.div
+                  key={it.title}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.6 }}
+                  className="flex flex-col gap-4"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <Image
+                      src={it.image}
+                      alt={it.alt}
+                      fill
+                      sizes="100vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-wine-dark/80 via-transparent to-transparent" />
+                    <span className="absolute top-3 left-3 text-[0.7rem] tracking-[0.14em] uppercase text-brass-soft font-semibold tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="font-serif italic text-2xl text-cream">{it.title}</h3>
+                  <p className="text-base leading-relaxed text-border">{it.description}</p>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Desktop: the active item's copy, swapped as you scroll */}
+            <div className="hidden lg:block relative h-[180px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={item.title}
+                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? {} : { opacity: 0, y: -16 }}
+                  transition={{ duration: 0.4 }}
+                  className="absolute inset-0 flex flex-col gap-3"
+                >
+                  <span className="font-serif italic text-7xl leading-none text-brass-soft">
+                    {String(active + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="font-serif italic text-4xl text-cream">{item.title}</h3>
+                  <p className="text-[1.0625rem] leading-relaxed text-border max-w-md">
+                    {item.description}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <div className="hidden lg:flex gap-2 mt-2">
+              {ITEMS.map((it, i) => (
+                <span
+                  key={it.title}
+                  className={`h-[3px] flex-1 transition-colors duration-300 ${
+                    i === active ? "bg-brass-soft" : "bg-cream/20"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="hidden lg:block relative aspect-[4/5] overflow-hidden">
+            <AnimatePresence mode="sync">
+              <motion.div
+                key={item.image}
+                initial={reduceMotion ? false : { opacity: 0, scale: 1.06 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={reduceMotion ? {} : { opacity: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="absolute inset-0"
+              >
                 <Image
                   src={item.image}
                   alt={item.alt}
                   fill
-                  sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 72vw"
+                  sizes="40vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-wine-dark/90 via-wine-dark/5 to-transparent" />
-                <span className="absolute top-4 left-4 text-[0.7rem] tracking-[0.14em] uppercase text-brass-soft font-semibold tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="absolute bottom-4 left-4 right-4 font-serif italic text-2xl sm:text-[1.75rem] text-cream">
-                  {item.title}
-                </h3>
-              </div>
-              <p className="text-[0.9375rem] leading-relaxed text-border">
-                {item.description}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="flex justify-center gap-2 sm:hidden">
-          {ITEMS.map((item, i) => (
-            <span
-              key={item.title}
-              className={`h-1.5 transition-all ${
-                i === active ? "w-5 bg-brass-soft" : "w-1.5 bg-cream/25"
-              }`}
-            />
-          ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
+
+      {/* fade out into the section below */}
+      <div className="pointer-events-none absolute z-10 inset-x-0 bottom-0 h-24 bg-gradient-to-t from-cream-soft to-transparent" />
     </section>
   );
 }

@@ -37,6 +37,9 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-wine-dark via-wine-dark/35 to-wine-dark/5" />
       </motion.div>
 
+      {/* fade the bottom edge into the continuous cream page below */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-cream-soft to-transparent" />
+
       <div className="relative w-full mx-auto max-w-[1400px] px-5 sm:px-10 pb-16 sm:pb-24">
         <motion.div
           initial={{ opacity: 0, y: 16 }}

@@ -35,7 +35,7 @@ const CASES: {
 export function CaseStudies() {
   if (!SHOW_CASE_STUDIES) return null;
   return (
-    <section className="py-20 sm:py-32 bg-cream">
+    <section className="py-20 sm:py-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10 flex flex-col gap-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

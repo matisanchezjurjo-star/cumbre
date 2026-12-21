@@ -36,7 +36,7 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-[72px] sm:py-28 bg-cream-soft">
+    <section className="py-[72px] sm:py-28">
       <div className="mx-auto max-w-3xl px-5 sm:px-8 flex flex-col gap-10">
         <SectionHeading eyebrow="Preguntas frecuentes" title="Lo que más nos preguntan" />
         <div className="border-t border-border">
