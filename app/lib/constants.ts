@@ -14,6 +14,12 @@ export const BUSINESS_INFO = {
 export const COUPON_CODE = "BIENVENIDA10";
 export const WHATSAPP_URL = "https://wa.me/5491139195754";
 
+// Build a wa.me link with a preloaded message, so every CTA opens WhatsApp
+// with context already typed in for the visitor.
+export function waLink(message: string): string {
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
+}
+
 export const LINES = [
   {
     name: "Cumbre Home",

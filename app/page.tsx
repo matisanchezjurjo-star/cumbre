@@ -1,10 +1,11 @@
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { ServicesSection } from "./components/ServicesSection";
+import { Trust } from "./components/Trust";
 import { DomoticaPossibilities } from "./components/DomoticaPossibilities";
+import { BeforeAfterSection } from "./components/BeforeAfterSection";
+import { ServicesSection } from "./components/ServicesSection";
 import { ProcessSection } from "./components/ProcessSection";
 import { CaseStudies } from "./components/CaseStudies";
-import { Trust } from "./components/Trust";
 import { FAQ } from "./components/FAQ";
 import { ContactCTA } from "./components/ContactCTA";
 import { Footer } from "./components/CTAFooter";
@@ -16,11 +17,12 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <ServicesSection />
+        <Trust />
         <DomoticaPossibilities />
+        <BeforeAfterSection />
+        <ServicesSection />
         <ProcessSection />
         <CaseStudies />
-        <Trust />
         <FAQ />
         <ContactCTA />
       </main>

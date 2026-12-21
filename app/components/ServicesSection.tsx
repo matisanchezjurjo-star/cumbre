@@ -29,52 +29,15 @@ const SECONDARY = [
 
 export function ServicesSection() {
   return (
-    <section id="servicios" className="py-[72px] sm:py-28 bg-cream-soft">
+    <section id="servicios" className="py-[72px] sm:py-28 bg-cream">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col gap-14">
         <SectionHeading
-          eyebrow="Nuestro servicio"
-          title="Equipamiento tecnológico para cada proyecto"
-          description="Diseñamos, asesoramos y equipamos con tecnología — para hogares que se vuelven inteligentes, obras que necesitan integración desde el día uno, y empresas que buscan un espacio de trabajo a la altura."
+          eyebrow="Más allá del hogar"
+          title="También equipamos tu obra o tu empresa"
+          description="Si tu proyecto es una construcción en desarrollo o una oficina, tenemos una línea pensada para cada caso."
         />
 
-        <motion.div
-          id="domotica"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center"
-        >
-          <Link href="/cumbre-domotica" className="group relative block aspect-[16/11] overflow-hidden">
-            <Image
-              src="/hero-domotica-panel-v1.webp"
-              alt="Panel de control domótico integrado a la pared"
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
-            />
-          </Link>
-          <div className="flex flex-col gap-4">
-            <Eyebrow>Cumbre Domótica</Eyebrow>
-            <h3 className="font-serif text-[1.75rem] sm:text-4xl leading-[1.15] text-wine">
-              Domótica para tu Hogar
-            </h3>
-            <p className="text-base leading-relaxed text-ink-soft">
-              Automatización de luces, climatización, seguridad y
-              entretenimiento — proyectamos e instalamos sistemas inteligentes
-              integrados a tu hogar, controlados desde un panel en la pared o la
-              app.
-            </p>
-            <Link
-              href="#contacto"
-              className="self-start text-[0.9375rem] font-semibold text-wine border-b border-wine pb-0.5"
-            >
-              Cotizá tu proyecto de domótica →
-            </Link>
-          </div>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-7 lg:gap-12 pt-2 border-t border-border">
+        <div className="grid md:grid-cols-2 gap-7 lg:gap-12">
           {SECONDARY.map((s, i) => (
             <motion.div
               key={s.title}
@@ -95,7 +58,7 @@ export function ServicesSection() {
                 </div>
                 <Eyebrow className="pt-2">{s.line}</Eyebrow>
                 <span className="font-serif text-2xl text-ink">{s.title}</span>
-                <span className="text-[0.9375rem] leading-relaxed text-ink-soft">
+                <span className="text-base sm:text-[1.0625rem] leading-relaxed text-ink-soft">
                   {s.description}
                 </span>
               </Link>

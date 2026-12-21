@@ -1,85 +1,121 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Eyebrow, H2 } from "./ui/Typography";
-import { BeforeAfterSlider } from "./BeforeAfterSlider";
+import {
+  MonitorPlay,
+  Volume2,
+  ShieldCheck,
+  Lightbulb,
+  Thermometer,
+} from "lucide-react";
+import { SectionHeading } from "./ui/SectionHeading";
 
 const ITEMS = [
   {
+    icon: MonitorPlay,
     title: "Ver",
     description:
-      "Centralizá todas tus fuentes de video en un solo punto de control. Activá una escena y la sala se prepara sola: bajan las cortinas, se enciende la pantalla y arranca el proyector.",
+      "Activá una escena y la sala se prepara sola: bajan las cortinas, se enciende la pantalla.",
   },
   {
+    icon: Volume2,
     title: "Escuchar",
     description:
-      "Audio distribuido por ambientes o en toda la casa al mismo tiempo. Llevá lo que estás escuchando de una habitación a otra con un solo toque.",
+      "Audio distribuido por ambientes o en toda la casa, con un solo toque desde el celular.",
   },
   {
+    icon: ShieldCheck,
     title: "Cuidar",
     description:
-      "Notificaciones al celular ante eventos de tu casa — una puerta que se abre, alguien que llega — para que estés al tanto estés donde estés.",
+      "Notificaciones ante eventos de tu casa, para que estés al tanto estés donde estés.",
   },
   {
+    icon: Lightbulb,
     title: "Iluminar",
     description:
-      "Creá escenas de iluminación a medida y tomá el control de toda la casa con un solo botón, sin recorrerla para apagar todo antes de salir.",
+      "Escenas de iluminación a medida, sin recorrer la casa para apagar todo antes de salir.",
   },
   {
+    icon: Thermometer,
     title: "Climatizar",
     description:
-      "Programá la temperatura antes de llegar y regulá el confort de tus equipos de frío o calor desde el celular, ambiente por ambiente.",
+      "Programá la temperatura antes de llegar, ambiente por ambiente, desde el celular.",
   },
 ];
 
 export function DomoticaPossibilities() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const cards = Array.from(track.children) as HTMLElement[];
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const idx = cards.indexOf(entry.target as HTMLElement);
+            if (idx !== -1) setActive(idx);
+            break;
+          }
+        }
+      },
+      { root: track, threshold: 0.6 }
+    );
+
+    cards.forEach((c) => observer.observe(c));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="py-[72px] sm:py-28 bg-wine-dark text-cream">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
-        <div className="flex flex-col gap-4">
-          <Eyebrow tone="inverted">Domótica para tu hogar</Eyebrow>
-          <H2 className="text-cream">Lo que tu casa puede hacer por vos</H2>
-          <p className="text-[1.0625rem] leading-relaxed text-border">
-            Brindamos servicios totalmente personalizados para cada proyecto.
-            Un solo sistema, cinco formas de vivirlo distinto.
-          </p>
-          <div className="mt-6 border-t border-wine">
-            {ITEMS.map((item, i) => (
+      <div className="mx-auto max-w-6xl flex flex-col gap-10">
+        <div className="px-5 sm:px-8">
+          <SectionHeading
+            eyebrow="Domótica para tu hogar"
+            title="Lo que tu casa puede hacer por vos"
+            description="Un solo sistema, cinco formas de vivirlo distinto."
+            tone="inverted"
+          />
+        </div>
+
+        <div
+          ref={trackRef}
+          className="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory px-5 sm:px-8 sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:overflow-visible"
+        >
+          {ITEMS.map((item, i) => {
+            const Icon = item.icon;
+            return (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
-                className="grid grid-cols-[36px_minmax(0,1fr)] gap-4 py-5 border-b border-wine"
+                className="shrink-0 w-[78%] sm:w-auto snap-start border border-wine bg-wine-dark px-6 py-7 flex flex-col gap-4"
               >
-                <span className="text-sm text-brass-soft tabular-nums pt-1.5">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="flex flex-col gap-1.5">
-                  <h3 className="font-serif text-2xl text-cream">{item.title}</h3>
-                  <p className="text-[0.9375rem] leading-relaxed text-border">
-                    {item.description}
-                  </p>
-                </div>
+                <Icon size={28} className="text-brass-soft" strokeWidth={1.5} />
+                <h3 className="font-serif text-2xl text-cream">{item.title}</h3>
+                <p className="text-base sm:text-[1.0625rem] leading-relaxed text-border">
+                  {item.description}
+                </p>
               </motion.div>
-            ))}
-          </div>
+            );
+          })}
         </div>
 
-        <div id="proyectos" className="flex flex-col gap-4 lg:sticky lg:top-24 scroll-mt-24">
-          <BeforeAfterSlider
-            before="/domotica-antes-v1.webp"
-            after="/domotica-despues-v1.webp"
-            beforeAlt="Living con iluminación de techo plana, sin domótica"
-            afterAlt="Mismo living con iluminación integral instalada por Cumbre"
-            className="aspect-[4/5] !border-0 !rounded-none"
-          />
-          <p className="text-[0.9375rem] leading-relaxed text-border">
-            Un mismo living, dos versiones: de una luz de techo plana a
-            iluminación integral con escenas cálidas en cada mueble. Deslizá
-            para ver la diferencia.
-          </p>
+        <div className="flex justify-center gap-2 sm:hidden">
+          {ITEMS.map((item, i) => (
+            <span
+              key={item.title}
+              className={`h-1.5 transition-all ${
+                i === active ? "w-5 bg-brass-soft" : "w-1.5 bg-cream/25"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>

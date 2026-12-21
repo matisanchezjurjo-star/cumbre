@@ -23,7 +23,7 @@ const STEPS = [
 
 export function ProcessSection() {
   return (
-    <section className="py-[72px] sm:py-28">
+    <section id="como-trabajamos" className="py-[72px] sm:py-28 scroll-mt-16">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col gap-12">
         <SectionHeading eyebrow="Cómo trabajamos" title="De la idea a la puesta en marcha" />
         <div className="grid md:grid-cols-3 gap-x-8 gap-y-10 border-t border-border">

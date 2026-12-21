@@ -41,7 +41,7 @@ html {
 }
 
 body {
-  background: var(--cream);
+  background: var(--cream-soft);
   color: var(--ink);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }

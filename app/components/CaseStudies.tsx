@@ -33,7 +33,7 @@ const CASES: {
 export function CaseStudies() {
   if (!SHOW_CASE_STUDIES) return null;
   return (
-    <section className="py-[72px] sm:py-28 bg-cream-soft">
+    <section className="py-[72px] sm:py-28 bg-cream">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col gap-12">
         <SectionHeading eyebrow="Proyectos realizados" title="Casas y obras que ya equipamos" />
         <div className="grid md:grid-cols-2 gap-7 lg:gap-12">

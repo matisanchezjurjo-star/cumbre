@@ -42,7 +42,7 @@ export function BeforeAfterSlider({
       aria-valuemax={100}
       aria-valuenow={Math.round(pos)}
       tabIndex={0}
-      className={`relative overflow-hidden rounded-sm border border-border select-none touch-none cursor-ew-resize outline-none focus-visible:ring-2 focus-visible:ring-wine/40 ${className}`}
+      className={`relative overflow-hidden border border-border select-none touch-none cursor-ew-resize outline-none focus-visible:ring-2 focus-visible:ring-wine/40 ${className}`}
       onPointerDown={(e) => {
         dragging.current = true;
         (e.currentTarget as Element).setPointerCapture(e.pointerId);
@@ -79,10 +79,10 @@ export function BeforeAfterSlider({
         />
       </div>
 
-      <span className="absolute top-4 left-4 rounded-sm bg-wine-dark/80 text-cream text-[0.65rem] tracking-[0.12em] font-medium uppercase px-2.5 py-1 pointer-events-none">
+      <span className="absolute top-4 left-4 bg-wine-dark/80 text-cream text-[0.65rem] tracking-[0.12em] font-medium uppercase px-2.5 py-1 pointer-events-none">
         {beforeLabel}
       </span>
-      <span className="absolute top-4 right-4 rounded-sm bg-wine-dark/80 text-cream text-[0.65rem] tracking-[0.12em] font-medium uppercase px-2.5 py-1 pointer-events-none">
+      <span className="absolute top-4 right-4 bg-wine-dark/80 text-cream text-[0.65rem] tracking-[0.12em] font-medium uppercase px-2.5 py-1 pointer-events-none">
         {afterLabel}
       </span>
 
