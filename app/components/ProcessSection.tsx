@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { SectionHeading } from "./ui/SectionHeading";
 
 const STEPS = [
   {
@@ -23,24 +22,35 @@ const STEPS = [
 
 export function ProcessSection() {
   return (
-    <section id="como-trabajamos" className="py-[72px] sm:py-28 scroll-mt-16">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col gap-12">
-        <SectionHeading eyebrow="Cómo trabajamos" title="De la idea a la puesta en marcha" />
-        <div className="grid md:grid-cols-3 gap-x-8 gap-y-10 border-t border-border">
+    <section id="como-trabajamos" className="py-20 sm:py-32 scroll-mt-16">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-10 flex flex-col gap-14">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6 }}
+          className="flex items-center gap-4"
+        >
+          <span className="h-px w-10 bg-brass" />
+          <span className="text-[0.8125rem] tracking-[0.3em] uppercase text-brass font-semibold">
+            Cómo trabajamos
+          </span>
+        </motion.div>
+        <div className="grid md:grid-cols-3 gap-x-10 gap-y-12 border-t border-border">
           {STEPS.map((step, i) => (
             <motion.div
               key={step.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="pt-8 flex flex-col gap-3.5"
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              className="pt-9 flex flex-col gap-4"
             >
-              <span className="font-serif text-5xl leading-none text-brass">
+              <span className="font-serif italic text-6xl sm:text-7xl leading-none text-brass">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-serif text-2xl text-ink">{step.title}</h3>
-              <p className="text-[0.9375rem] leading-relaxed text-ink-soft">
+              <h3 className="font-serif italic text-[1.75rem] text-ink">{step.title}</h3>
+              <p className="text-base sm:text-[1.0625rem] leading-relaxed text-ink-soft">
                 {step.description}
               </p>
             </motion.div>

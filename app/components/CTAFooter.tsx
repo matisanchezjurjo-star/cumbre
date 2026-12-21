@@ -39,7 +39,7 @@ const COLUMNS = [
 export function Footer() {
   return (
     <footer className="bg-wine-dark text-cream">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-14 pb-8 grid grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-10 pt-14 pb-8 grid grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="flex flex-col gap-3.5">
           <LogoLockup color="var(--cream)" subColor="var(--border)" />
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-border hover:text-cream text-[0.9375rem] transition-colors mt-2">
@@ -69,7 +69,7 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-5 pb-7 border-t border-wine text-[0.8125rem] leading-relaxed text-border">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-10 pt-5 pb-7 border-t border-wine text-[0.8125rem] leading-relaxed text-border">
         {BUSINESS_INFO.legalName && (
           <p>
             {BUSINESS_INFO.legalName}

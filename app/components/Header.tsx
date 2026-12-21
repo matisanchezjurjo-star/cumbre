@@ -27,7 +27,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-cream-soft border-b border-border">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center gap-8">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-10 h-16 flex items-center gap-8">
         <Link href="/" className="shrink-0" aria-label="Cumbre — inicio">
           <LogoLockup />
         </Link>
@@ -101,7 +101,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="xl:hidden border-t border-border px-5 sm:px-8 pt-2 pb-5 flex flex-col bg-cream-soft">
+        <nav className="xl:hidden border-t border-border px-5 sm:px-10 pt-2 pb-5 flex flex-col bg-cream-soft">
           {NAV_LINKS.map((l, i) => (
             <Link
               key={l.href}

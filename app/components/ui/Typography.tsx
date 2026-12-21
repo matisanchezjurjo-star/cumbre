@@ -9,7 +9,7 @@ type HeadingProps = {
 export function H1({ as: Tag = "h1", className = "", children }: HeadingProps) {
   return (
     <Tag
-      className={`font-serif text-[2.4rem] sm:text-5xl lg:text-[4rem] leading-[1.03] tracking-[-0.015em] text-balance ${className}`}
+      className={`font-serif italic font-normal text-[2.6rem] sm:text-6xl lg:text-[4.5rem] leading-[0.98] tracking-[-0.015em] text-balance ${className}`}
     >
       {children}
     </Tag>
@@ -19,7 +19,7 @@ export function H1({ as: Tag = "h1", className = "", children }: HeadingProps) {
 export function H2({ as: Tag = "h2", className = "", children }: HeadingProps) {
   return (
     <Tag
-      className={`font-serif text-[2rem] sm:text-4xl lg:text-[2.875rem] leading-[1.1] text-balance ${className}`}
+      className={`font-serif italic font-normal text-[2.25rem] sm:text-5xl lg:text-[3.25rem] leading-[1.02] text-balance ${className}`}
     >
       {children}
     </Tag>
@@ -28,7 +28,7 @@ export function H2({ as: Tag = "h2", className = "", children }: HeadingProps) {
 
 export function H3({ as: Tag = "h3", className = "", children }: HeadingProps) {
   return (
-    <Tag className={`font-serif text-xl sm:text-2xl leading-snug ${className}`}>
+    <Tag className={`font-serif italic font-normal text-xl sm:text-2xl leading-snug ${className}`}>
       {children}
     </Tag>
   );
@@ -36,7 +36,7 @@ export function H3({ as: Tag = "h3", className = "", children }: HeadingProps) {
 
 export function H4({ as: Tag = "h4", className = "", children }: HeadingProps) {
   return (
-    <Tag className={`font-serif text-lg leading-snug ${className}`}>
+    <Tag className={`font-serif italic font-normal text-lg leading-snug ${className}`}>
       {children}
     </Tag>
   );

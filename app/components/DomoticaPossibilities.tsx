@@ -1,43 +1,41 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  MonitorPlay,
-  Volume2,
-  ShieldCheck,
-  Lightbulb,
-  Thermometer,
-} from "lucide-react";
-import { SectionHeading } from "./ui/SectionHeading";
 
 const ITEMS = [
   {
-    icon: MonitorPlay,
+    image: "/domotica-iluminacion-ambiente-v1.webp",
+    alt: "Living con pantalla integrada y audio distribuido",
     title: "Ver",
     description:
       "Activá una escena y la sala se prepara sola: bajan las cortinas, se enciende la pantalla.",
   },
   {
-    icon: Volume2,
+    image: "/domotica-hub-v1.webp",
+    alt: "Panel de control domótico integrado a la pared",
     title: "Escuchar",
     description:
       "Audio distribuido por ambientes o en toda la casa, con un solo toque desde el celular.",
   },
   {
-    icon: ShieldCheck,
+    image: "/domotica-videoportero-v1.webp",
+    alt: "Videoportero inteligente con monitor interior",
     title: "Cuidar",
     description:
       "Notificaciones ante eventos de tu casa, para que estés al tanto estés donde estés.",
   },
   {
-    icon: Lightbulb,
+    image: "/domotica-iluminacion-switch-v1.webp",
+    alt: "Panel de luces inteligente junto a la cocina",
     title: "Iluminar",
     description:
       "Escenas de iluminación a medida, sin recorrer la casa para apagar todo antes de salir.",
   },
   {
-    icon: Thermometer,
+    image: "/domotica-termostato-v1.webp",
+    alt: "Termostato inteligente en la pared",
     title: "Climatizar",
     description:
       "Programá la temperatura antes de llegar, ambiente por ambiente, desde el celular.",
@@ -71,40 +69,57 @@ export function DomoticaPossibilities() {
   }, []);
 
   return (
-    <section className="py-[72px] sm:py-28 bg-wine-dark text-cream">
-      <div className="mx-auto max-w-6xl flex flex-col gap-10">
-        <div className="px-5 sm:px-8">
-          <SectionHeading
-            eyebrow="Domótica para tu hogar"
-            title="Lo que tu casa puede hacer por vos"
-            description="Un solo sistema, cinco formas de vivirlo distinto."
-            tone="inverted"
-          />
+    <section className="py-20 sm:py-32 bg-wine-dark text-cream">
+      <div className="mx-auto max-w-[1400px] flex flex-col gap-12">
+        <div className="px-5 sm:px-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6 }}
+            className="font-serif italic text-[2.5rem] sm:text-6xl lg:text-7xl leading-[0.98] text-cream max-w-xl text-balance"
+          >
+            Lo que tu casa puede hacer por vos
+          </motion.h2>
+          <p className="text-base sm:text-[1.0625rem] leading-relaxed text-border max-w-xs">
+            Un solo sistema, cinco formas de vivirlo distinto.
+          </p>
         </div>
 
         <div
           ref={trackRef}
-          className="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory px-5 sm:px-8 sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:overflow-visible"
+          className="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory px-5 sm:px-10 sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:overflow-visible"
         >
-          {ITEMS.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: i * 0.06 }}
-                className="shrink-0 w-[78%] sm:w-auto snap-start border border-wine bg-wine-dark px-6 py-7 flex flex-col gap-4"
-              >
-                <Icon size={28} className="text-brass-soft" strokeWidth={1.5} />
-                <h3 className="font-serif text-2xl text-cream">{item.title}</h3>
-                <p className="text-base sm:text-[1.0625rem] leading-relaxed text-border">
-                  {item.description}
-                </p>
-              </motion.div>
-            );
-          })}
+          {ITEMS.map((item, i) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: i * 0.08 }}
+              className="shrink-0 w-[72%] sm:w-auto snap-start flex flex-col gap-4"
+            >
+              <div className="relative aspect-[3/4] overflow-hidden">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 72vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-wine-dark/90 via-wine-dark/5 to-transparent" />
+                <span className="absolute top-4 left-4 text-[0.7rem] tracking-[0.14em] uppercase text-brass-soft font-semibold tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="absolute bottom-4 left-4 right-4 font-serif italic text-2xl sm:text-[1.75rem] text-cream">
+                  {item.title}
+                </h3>
+              </div>
+              <p className="text-[0.9375rem] leading-relaxed text-border">
+                {item.description}
+              </p>
+            </motion.div>
+          ))}
         </div>
 
         <div className="flex justify-center gap-2 sm:hidden">

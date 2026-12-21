@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Bodoni_Moda, Manrope } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "./lib/cart-context";
 import { SITE_URL } from "./lib/constants";
 
-const playfair = Fraunces({
+// High-contrast editorial serif for display type — a deliberate departure
+// from the previous rounded Fraunces, for a sharper, more premium look.
+const playfair = Bodoni_Moda({
   variable: "--font-playfair",
   subsets: ["latin"],
   weight: "variable",
   style: ["normal", "italic"],
-  axes: ["opsz", "SOFT", "WONK"],
 });
 
-const inter = Plus_Jakarta_Sans({
+const inter = Manrope({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const SITE_TITLE = "Cumbre — Equipamiento Tecnológico y Domótica";

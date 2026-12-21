@@ -34,12 +34,12 @@ export function ContactCTA() {
 
   return (
     <section id="contacto" className="py-[72px] sm:py-28 bg-wine text-cream scroll-mt-[72px]">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-10 grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
         <div className="flex flex-col gap-[18px]">
           <p className="text-[0.8125rem] tracking-[0.16em] uppercase text-brass-soft font-semibold">
             Empezá tu proyecto
           </p>
-          <h2 className="font-serif text-[2.125rem] sm:text-5xl lg:text-[3.25rem] leading-[1.08] text-cream text-balance">
+          <h2 className="font-serif italic text-[2.125rem] sm:text-5xl lg:text-[3.25rem] leading-[1.02] text-cream text-balance">
             Contanos qué querés equipar
           </h2>
           <p className="text-[1.0625rem] leading-relaxed text-cream">

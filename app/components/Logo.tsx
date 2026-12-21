@@ -34,10 +34,10 @@ export function LogoLockup({
       <LogoMark className="h-8 w-8 shrink-0" color={color} />
       <div className="flex flex-col leading-none">
         <span
-          className="font-serif tracking-[0.15em] text-xl leading-none"
+          className="font-serif italic tracking-[0.1em] text-xl leading-none"
           style={{ color }}
         >
-          CUMBRE
+          Cumbre
         </span>
         <span
           className="hidden sm:block text-[10px] tracking-[0.2em] mt-1 uppercase whitespace-nowrap"

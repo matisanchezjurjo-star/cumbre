@@ -12,19 +12,24 @@ const ITEMS = [
 export function Trust() {
   return (
     <section className="border-b border-border bg-cream">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
         <div className="flex flex-col divide-y divide-border lg:flex-row lg:divide-y-0 lg:divide-x">
           {ITEMS.map((item, i) => (
-            <motion.p
+            <motion.div
               key={item}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.06 }}
-              className="flex-1 py-5 lg:px-6 first:lg:pl-0 text-base sm:text-[1.0625rem] leading-snug text-ink-soft"
+              className="flex-1 py-7 lg:px-7 first:lg:pl-0 flex flex-col gap-2"
             >
-              {item}
-            </motion.p>
+              <span className="font-serif italic text-3xl text-brass leading-none">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <p className="text-base sm:text-[1.0625rem] leading-snug text-ink">
+                {item}
+              </p>
+            </motion.div>
           ))}
         </div>
       </div>
