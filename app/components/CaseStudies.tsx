@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Eyebrow } from "./ui/Typography";
+import { SectionEyebrow } from "./ui/SectionEyebrow";
 
 // TODO: replace with real projects. Put photos in /public/proyectos/ and
 // set `image`. While `image` is null a neutral placeholder is shown.
@@ -37,18 +38,7 @@ export function CaseStudies() {
   return (
     <section className="py-20 sm:py-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10 flex flex-col gap-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="flex items-center gap-4"
-        >
-          <span className="h-px w-10 bg-brass" />
-          <span className="text-[0.8125rem] tracking-[0.3em] uppercase text-brass font-semibold">
-            Proyectos realizados
-          </span>
-        </motion.div>
+        <SectionEyebrow>Proyectos realizados</SectionEyebrow>
         <div className="grid md:grid-cols-2 gap-7 lg:gap-12">
           {CASES.map((c, i) => (
             <motion.article

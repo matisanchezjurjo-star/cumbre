@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { waLink } from "../lib/constants";
+import { SectionEyebrow } from "./ui/SectionEyebrow";
 
 const SIZES = ["Chica (2-3 ambientes)", "Mediana (4-6 ambientes)", "Grande (7+ ambientes)"];
 const FEATURES = ["Iluminación", "Seguridad y cámaras", "Climatización", "Audio y video"];
@@ -34,12 +35,7 @@ export function QuickEstimator() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
         <div className="bg-wine text-cream grid lg:grid-cols-2 gap-10 lg:gap-16 p-7 sm:p-12 lg:p-16">
           <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-4">
-              <span className="h-px w-10 bg-brass-soft" />
-              <span className="text-[0.8125rem] tracking-[0.3em] uppercase text-brass-soft font-semibold">
-                A medida
-              </span>
-            </div>
+            <SectionEyebrow tone="inverted" animate="none">A medida</SectionEyebrow>
             <h2 className="font-serif italic text-[2.25rem] sm:text-5xl leading-[1.02] text-cream text-balance">
               Armá un primer borrador de tu proyecto
             </h2>

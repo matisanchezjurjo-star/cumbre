@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { SectionEyebrow } from "./ui/SectionEyebrow";
 
 const ITEMS = [
   {
@@ -42,12 +43,9 @@ export function DomoticaPossibilities() {
   return (
     <section className="py-20 sm:py-32 bg-wine-dark text-cream">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10 flex flex-col gap-10">
-        <div className="flex items-center gap-4">
-          <span className="h-px w-10 bg-brass-soft" />
-          <span className="text-[0.8125rem] tracking-[0.3em] uppercase text-brass-soft font-semibold">
-            Domótica para tu hogar
-          </span>
-        </div>
+        <SectionEyebrow tone="inverted" animate="none">
+          Domótica para tu hogar
+        </SectionEyebrow>
         <h2 className="font-serif italic text-[2.5rem] sm:text-6xl leading-[0.98] text-cream max-w-xl text-balance">
           Lo que tu casa puede hacer por vos
         </h2>

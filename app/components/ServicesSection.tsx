@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { SectionEyebrow } from "./ui/SectionEyebrow";
 
 const SECONDARY = [
   {
@@ -29,18 +30,7 @@ export function ServicesSection() {
   return (
     <section id="servicios" className="py-20 sm:py-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10 flex flex-col gap-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="flex items-center gap-4"
-        >
-          <span className="h-px w-10 bg-brass" />
-          <span className="text-[0.8125rem] tracking-[0.3em] uppercase text-brass font-semibold">
-            Más allá del hogar
-          </span>
-        </motion.div>
+        <SectionEyebrow>Más allá del hogar</SectionEyebrow>
 
         <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
           {SECONDARY.map((s, i) => (

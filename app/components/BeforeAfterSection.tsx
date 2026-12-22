@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { BeforeAfterSlider } from "./BeforeAfterSlider";
+import { SectionEyebrow } from "./ui/SectionEyebrow";
 
 export function BeforeAfterSection() {
   const reduceMotion = useReducedMotion();
@@ -16,18 +17,7 @@ export function BeforeAfterSection() {
   return (
     <section id="proyectos" className="py-20 sm:py-32 scroll-mt-16">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10 flex flex-col gap-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="flex items-center gap-4"
-        >
-          <span className="h-px w-10 bg-brass" />
-          <span className="text-[0.8125rem] tracking-[0.3em] uppercase text-brass font-semibold">
-            Antes y después
-          </span>
-        </motion.div>
+        <SectionEyebrow>Antes y después</SectionEyebrow>
 
         <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-16 items-center">
           <motion.div

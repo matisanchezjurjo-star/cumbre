@@ -70,23 +70,16 @@ export function Header() {
             </Link>
           )}
 
-          {/* Desktop: full WhatsApp CTA. Mobile: icon-only button, to leave room for logo + menu. */}
+          {/* Icon-only on mobile (leaves room for logo + menu), full label from sm up. */}
           <a
             href={WHATSAPP_CTA_LINK}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Cotizá por WhatsApp"
-            className="sm:hidden h-12 w-12 flex items-center justify-center bg-wine text-cream-soft hover:bg-wine-dark transition-colors"
+            className="h-12 w-12 sm:w-auto flex items-center justify-center sm:px-5 bg-wine text-cream-soft hover:bg-wine-dark transition-colors text-sm font-semibold whitespace-nowrap"
           >
-            <MessageCircle size={20} />
-          </a>
-          <a
-            href={WHATSAPP_CTA_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:flex items-center h-12 bg-wine text-cream-soft hover:bg-wine-dark transition-colors text-sm font-semibold px-5 whitespace-nowrap"
-          >
-            Cotizá por WhatsApp
+            <MessageCircle size={20} className="sm:hidden" />
+            <span className="hidden sm:inline">Cotizá por WhatsApp</span>
           </a>
 
           <button

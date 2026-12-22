@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { SectionEyebrow } from "./ui/SectionEyebrow";
 
 const STEPS = [
   {
@@ -24,18 +25,7 @@ export function ProcessSection() {
   return (
     <section id="como-trabajamos" className="py-20 sm:py-32 scroll-mt-16">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10 flex flex-col gap-14">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="flex items-center gap-4"
-        >
-          <span className="h-px w-10 bg-brass" />
-          <span className="text-[0.8125rem] tracking-[0.3em] uppercase text-brass font-semibold">
-            Cómo trabajamos
-          </span>
-        </motion.div>
+        <SectionEyebrow>Cómo trabajamos</SectionEyebrow>
         <div className="grid md:grid-cols-3 gap-x-10 gap-y-12 border-t border-border">
           {STEPS.map((step, i) => (
             <motion.div

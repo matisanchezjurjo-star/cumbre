@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { waLink } from "../lib/constants";
+import { SectionEyebrow } from "./ui/SectionEyebrow";
 
 const PRIMARY_CTA_LINK = waLink(
   "Hola Cumbre! Quiero pedir una propuesta de domótica para mi casa."
@@ -75,17 +76,9 @@ export function Hero() {
       </motion.div>
 
       <div className="relative w-full mx-auto max-w-[1400px] px-5 sm:px-10 pb-16 sm:pb-24">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="flex items-center gap-4 mb-6 sm:mb-9"
-        >
-          <span className="h-px w-10 bg-brass-soft" />
-          <span className="text-[0.75rem] sm:text-[0.8125rem] tracking-[0.3em] uppercase text-brass-soft font-semibold">
-            Domótica de autor
-          </span>
-        </motion.div>
+        <SectionEyebrow tone="inverted" animate="mount" className="mb-6 sm:mb-9">
+          Domótica de autor
+        </SectionEyebrow>
 
         <h1 className="font-serif font-normal italic text-[3.1rem] sm:text-8xl lg:text-[7.5rem] leading-[0.92] tracking-[-0.02em] text-cream max-w-[1180px] text-balance">
           <span className="block overflow-hidden">

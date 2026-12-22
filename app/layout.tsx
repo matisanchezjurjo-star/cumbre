@@ -6,7 +6,7 @@ import { SITE_URL } from "./lib/constants";
 
 // High-contrast editorial serif for display type — a deliberate departure
 // from the previous rounded Fraunces, for a sharper, more premium look.
-const playfair = Bodoni_Moda({
+const displaySerif = Bodoni_Moda({
   variable: "--font-playfair",
   subsets: ["latin"],
   weight: "variable",
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${playfair.variable} ${inter.variable} h-full antialiased`}
+      className={`${displaySerif.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-cream-soft text-ink">
         <CartProvider>{children}</CartProvider>
