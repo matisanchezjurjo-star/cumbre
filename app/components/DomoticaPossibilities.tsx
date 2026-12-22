@@ -5,33 +5,33 @@ import { motion } from "framer-motion";
 
 const ITEMS = [
   {
-    image: "/domotica-iluminacion-ambiente-v1.webp",
-    alt: "Living con pantalla integrada y audio distribuido",
+    image: "/higgs-hometheater-v1.webp",
+    alt: "Home theater con pantalla y audio integrado",
     title: "Ver",
     description:
       "Activá una escena y la sala se prepara sola: bajan las cortinas, se enciende la pantalla.",
     big: true,
   },
   {
-    image: "/domotica-hub-v1.webp",
+    image: "/higgs-panel-v1.webp",
     alt: "Panel de control domótico integrado a la pared",
     title: "Escuchar",
     description: "Audio distribuido por ambientes, con un solo toque desde el celular.",
   },
   {
-    image: "/domotica-videoportero-v1.webp",
-    alt: "Videoportero inteligente con monitor interior",
+    image: "/higgs-cerradura-v1.webp",
+    alt: "Cerradura inteligente con teclado y huella",
     title: "Cuidar",
     description: "Notificaciones ante eventos de tu casa, estés donde estés.",
   },
   {
-    image: "/domotica-iluminacion-switch-v1.webp",
-    alt: "Panel de luces inteligente junto a la cocina",
+    image: "/higgs-iluminacion-v1.webp",
+    alt: "Living con iluminación cálida integrada",
     title: "Iluminar",
     description: "Escenas a medida, sin recorrer la casa para apagar todo.",
   },
   {
-    image: "/domotica-termostato-v1.webp",
+    image: "/higgs-termostato-v1.webp",
     alt: "Termostato inteligente en la pared",
     title: "Climatizar",
     description: "Programá la temperatura antes de llegar, ambiente por ambiente.",
