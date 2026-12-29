@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useRef, useState } from "react";
 import { waLink } from "../lib/constants";
 import { SectionEyebrow } from "./ui/SectionEyebrow";
 
@@ -11,9 +11,41 @@ const PRIMARY_CTA_LINK = waLink(
   "Hola Cumbre! Quiero pedir una propuesta de domótica para mi casa."
 );
 
+// Clicking a scene swaps the hero photo and the status card's readout, as
+// if the house's own controller were live on screen — not just a static
+// mock-up of one.
+const SCENES = [
+  {
+    label: "Llegada",
+    image: "/hero-smart-living-v1.webp",
+    alt: "Living inteligente con panel de control integrado",
+    luces: "80%",
+    puerta: "Cerrada",
+    clima: "22°",
+  },
+  {
+    label: "Noche",
+    image: "/domotica-iluminacion-ambiente-v1.webp",
+    alt: "Living con escena de iluminación nocturna",
+    luces: "25%",
+    puerta: "Cerrada",
+    clima: "20°",
+  },
+  {
+    label: "Afuera",
+    image: "/higgs-camara-v1.webp",
+    alt: "Fachada de la casa con cámara de seguridad activa",
+    luces: "0%",
+    puerta: "Cerrada",
+    clima: "18°",
+  },
+];
+
 export function Hero() {
   const reduceMotion = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
+  const [sceneIndex, setSceneIndex] = useState(0);
+  const scene = SCENES[sceneIndex];
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -27,14 +59,25 @@ export function Hero() {
       className="relative flex flex-col justify-end min-h-[100svh] overflow-hidden bg-wine-dark"
     >
       <motion.div style={{ y: parallaxY }} className="absolute inset-0 -top-[10%]">
-        <Image
-          src="/hero-smart-living-v1.webp"
-          alt="Living inteligente con panel de control integrado"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+        <AnimatePresence mode="sync" initial={false}>
+          <motion.div
+            key={scene.image}
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6 }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={scene.image}
+              alt={scene.alt}
+              fill
+              priority={sceneIndex === 0}
+              sizes="100vw"
+              className="object-cover"
+            />
+          </motion.div>
+        </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-t from-wine-dark via-wine-dark/35 to-wine-dark/5" />
       </motion.div>
 
@@ -42,12 +85,13 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-cream-soft to-transparent" />
 
       {/* Floating live-status card — a glass panel over the photo, as if the
-          house's own scene controller were visible on screen. */}
+          house's own scene controller were visible on screen. Clicking a
+          scene swaps both the photo behind it and this readout. */}
       <motion.div
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.9 }}
-        className="hidden sm:flex absolute top-24 right-6 lg:right-10 flex-col gap-2.5 bg-cream/10 backdrop-blur-md border border-cream/20 px-5 py-4 w-[220px]"
+        className="hidden sm:flex absolute top-24 right-6 lg:right-10 flex-col gap-3 bg-cream/10 backdrop-blur-md border border-cream/20 px-5 py-4 w-[240px]"
       >
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
@@ -58,21 +102,48 @@ export function Hero() {
             Escena activa
           </span>
         </div>
-        <p className="font-serif italic text-xl text-cream">Llegada</p>
-        <div className="flex flex-col gap-1 text-[0.8rem] text-cream/65">
-          <div className="flex justify-between">
-            <span>Luces</span>
-            <span className="text-cream/90">80%</span>
-          </div>
-          <div className="flex justify-between">
-            <span>Puerta</span>
-            <span className="text-cream/90">Cerrada</span>
-          </div>
-          <div className="flex justify-between">
-            <span>Clima</span>
-            <span className="text-cream/90">22°</span>
-          </div>
+
+        <div className="flex gap-1.5">
+          {SCENES.map((s, i) => (
+            <button
+              key={s.label}
+              type="button"
+              onClick={() => setSceneIndex(i)}
+              aria-pressed={i === sceneIndex}
+              className={`flex-1 text-[0.7rem] font-medium py-1.5 border transition-colors ${
+                i === sceneIndex
+                  ? "border-brass-soft text-cream bg-cream/10"
+                  : "border-cream/20 text-cream/55 hover:text-cream/80"
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
         </div>
+
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={scene.label}
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="flex flex-col gap-1 text-[0.8rem] text-cream/65"
+          >
+            <div className="flex justify-between">
+              <span>Luces</span>
+              <span className="text-cream/90">{scene.luces}</span>
+            </div>
+            <div className="flex justify-between">
+              <span>Puerta</span>
+              <span className="text-cream/90">{scene.puerta}</span>
+            </div>
+            <div className="flex justify-between">
+              <span>Clima</span>
+              <span className="text-cream/90">{scene.clima}</span>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </motion.div>
 
       <div className="relative w-full mx-auto max-w-[1400px] px-5 sm:px-10 pb-16 sm:pb-24">
